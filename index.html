@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shaikh Eamin</title>
-<meta name="claude:search" content="A personal link-in-bio page for an electrical engineer, researcher and teacher. A deep teal circuit-board hero with a photo, copper accents and a drawn silicon chip, then a featured YouTube tutorial, a Substack newsletter, a book card, link cards, focus areas, Bangla writing and contact. Also called a linktree, bio link or personal landing page.">
+<meta name="claude:search" content="A personal link-in-bio page for an electrical engineer, researcher and teacher. A deep teal circuit-board hero with a photo, copper accents and a drawn silicon chip, then a featured YouTube tutorial, a Substack newsletter with its latest posts, link cards, focus areas, Bangla writing and contact. Also called a linktree, bio link or personal landing page.">
 <meta name="description" content="Shaikh Eamin: Electrical Engineer, Researcher and Teacher. VLSI, post-quantum cryptography and PCB design tutorials in Bangla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Hind+Siliguri:wght@500;600&family=Fraunces:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -83,17 +83,32 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--cu2);outline-offset
 .fx .k{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--cu)}
 .fx b{display:block;font:700 clamp(18px,2vw,22px)/1.25 Sora,sans-serif;margin-top:6px}
 .fx p{color:var(--mute);font-size:15px;margin:6px 0 0}
-.side{display:grid;gap:16px;grid-template-rows:auto 1fr}
+.side{display:grid}
 .news{background:linear-gradient(140deg,#ff6719,#e0480b);color:#fff;border-color:transparent}
 .news .k{color:#ffe1cf}.news p{color:#ffe7da}
-.news .row{display:flex;gap:16px;align-items:center;padding:20px}
+.news{justify-content:space-between}
+.news .row{display:flex;gap:16px;align-items:center;padding:24px 22px}
 .news .env{flex:none;width:72px;height:72px;border-radius:18px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:30px}
-.news .go{margin:0 20px 20px;align-self:flex-start;background:#fff;color:#c43d06;font-weight:700;border-radius:12px;padding:10px 16px;font-size:15px}
-.book{flex-direction:row;align-items:stretch}
-.book .cov{flex:none;width:120px;background:#b9c62f;position:relative;padding:14px 10px;display:flex;flex-direction:column;justify-content:center;box-shadow:inset -8px 0 12px rgba(0,0,0,.12)}
-.book .cov i{position:absolute;top:10px;left:10px;font:800 11px Sora,sans-serif;font-style:normal;color:#2a2a2a;letter-spacing:.06em}
-.book .cov strong{font:800 19px/1 Sora,sans-serif;color:#a3155b}
-.book .cov small{font:600 10px/1.2 Inter,sans-serif;color:#2a2a2a;margin-top:8px}
+.nl{list-style:none;margin:0;padding:0 22px 22px;display:grid;gap:10px}
+.nl li{display:flex;gap:12px;align-items:center;font-size:15px;color:#fff;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.12)}
+.nl i{width:18px;text-align:center;color:#ffe1cf}
+.news .go{margin:0 22px 24px;align-self:flex-start;background:#fff;color:#c43d06;font-weight:700;border-radius:12px;padding:10px 16px;font-size:15px}
+
+/* substack posts */
+.sp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.pc{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line);text-decoration:none;box-shadow:var(--sh);transition:transform .2s,border-color .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-3px);border-color:#ff6719;box-shadow:0 18px 40px rgba(255,103,25,.16)}
+.pc .im{aspect-ratio:16/9;background:linear-gradient(140deg,#ff8a4c,#e0480b);position:relative;overflow:hidden;display:grid;place-items:center;color:rgba(255,255,255,.85);font-size:34px}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc time{font-size:13px;color:#e0571a;font-weight:600}
+.pc b{font:700 18px/1.3 Sora,sans-serif}
+.pc p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc .more{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:#e0571a}
+.sph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.sph .btn{background:#ff6719;color:#fff;margin-bottom:26px}
+.empty{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px;border-radius:20px;border:1px dashed light-dark(#f3b08c,#5a2e17);background:light-dark(#fff6f0,#1a100a)}
+.empty b{font:700 18px Sora,sans-serif}
 
 /* links */
 .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
@@ -134,7 +149,6 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 44px}
 footer .mark{display:block;margin-bottom:6px}
 
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.art{order:-1}.art svg{max-width:300px}.feat{grid-template-columns:1fr}.ct{grid-template-columns:1fr}}
-@media(max-width:420px){.book .cov{width:96px}.book .cov strong{font-size:16px}}
 </style>
 </head>
 <body>
@@ -189,7 +203,7 @@ footer .mark{display:block;margin-bottom:6px}
  <section class="band sec" id="featured">
   <div class="wrap">
    <h2>Featured</h2>
-   <p class="sub">Start here: my Bangla PCB tutorial, my newsletter, and the book on my desk.</p>
+   <p class="sub">Start here: my Bangla PCB tutorial and my newsletter.</p>
    <div class="feat">
     <a class="fx" id="vid" href="https://www.youtube.com/@ShaikhEamin/search?query=Proteus" target="_blank" rel="noopener">
      <svg viewBox="0 0 640 340" aria-hidden="true">
@@ -213,13 +227,20 @@ footer .mark{display:block;margin-bottom:6px}
      <a class="fx news" id="news" href="https://shaikheamin.substack.com/" target="_blank" rel="noopener">
       <div class="row"><div class="env"><i class="fa-regular fa-envelope-open"></i></div>
        <div><span class="k"><i class="fa-solid fa-bookmark"></i>Newsletter on Substack</span><b>shaikheamin.substack.com</b><p>Research, teaching and lessons learned, straight to your inbox.</p></div></div>
+      <ul class="nl"><li><i class="fa-solid fa-microchip"></i>Research notes on VLSI and post-quantum crypto</li><li><i class="fa-solid fa-chalkboard-user"></i>Lessons from teaching electronics in Bangla</li><li><i class="fa-solid fa-feather"></i>Essays on decisions, learning and growth</li></ul>
       <span class="go">Read and subscribe</span>
      </a>
-     <a class="fx book" id="book" href="https://direct.me/shaikheamin" target="_blank" rel="noopener">
-      <div class="cov" aria-hidden="true"><i>HBR</i><strong>Managing Stress at Work</strong><small>Renew your energy</small></div>
-      <div class="tx"><span class="k"><i class="fa-solid fa-book-open"></i>On my desk</span><b>HBR Guide to Managing Stress at Work</b><p>The book I'm reading now, and my notes on it.</p></div>
-     </a>
     </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="band sec" id="writing" style="padding-top:0">
+  <div class="wrap">
+   <div class="sph"><div><h2>Latest on Substack</h2><p class="sub">New posts from my newsletter, updated automatically.</p></div>
+    <a class="btn" href="https://shaikheamin.substack.com/archive" target="_blank" rel="noopener"><i class="fa-solid fa-bookmark"></i>All posts</a></div>
+   <div class="sp" id="sp">
+    <div class="empty" id="spe"><div><b>Read my newsletter on Substack</b><p class="sub" style="margin:4px 0 0">Research, teaching and lessons learned.</p></div><a class="btn p" href="https://shaikheamin.substack.com/" target="_blank" rel="noopener">Open Substack</a></div>
    </div>
   </div>
  </section>
@@ -330,6 +351,15 @@ footer .mark{display:block;margin-bottom:6px}
  $("grid").innerHTML=gr;
  let ic="";for(let k=0;k<5;k++){const y=134+k*22;ic+=`<rect x="258" y="${y}" width="12" height="8"/><rect x="370" y="${y}" width="12" height="8"/>`}
  $("ic").innerHTML=ic;
+
+ /* Substack posts: posts.json is refreshed from the RSS feed by a GitHub Action */
+ const fmt=d=>{const t=new Date(d);return isNaN(t)?"":t.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})};
+ fetch("posts.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(list=>{
+  if(!Array.isArray(list)||!list.length)return;
+  const ok=list.filter(p=>p&&/^https:\/\//.test(p.url||"")).slice(0,6);
+  if(!ok.length)return;
+  $("sp").innerHTML=ok.map(p=>`<a class="pc" href="${esc(p.url)}" target="_blank" rel="noopener"><div class="im"><i class="fa-regular fa-newspaper"></i>${/^https:\/\//.test(p.image||"")?`<img src="${esc(p.image)}" alt="" loading="lazy" onerror="this.remove()">`:""}</div><div class="bd"><time>${esc(fmt(p.date))}</time><b>${esc(p.title||"")}</b>${p.summary?`<p>${esc(p.summary)}</p>`:""}<span class="more">Read on Substack</span></div></a>`).join("");
+ }).catch(()=>{});
 
  const ok=$("ok");
  $("copy").addEventListener("click",async()=>{
